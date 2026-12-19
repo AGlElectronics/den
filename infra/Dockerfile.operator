@@ -21,7 +21,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/go/pkg/mod \
     go build -trimpath -ldflags "-s -w" -o /out/den-operator ./cmd/operator
 
-FROM alpine:3.24.4
+FROM alpine:3.25.1
 # postgresql16-client creates the "postgres" user (UID/GID 70), which the
 # Kubernetes manifests and the Helm chart run the operator as.
 RUN apk add --no-cache postgresql16-client age && \
